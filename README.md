@@ -10,8 +10,7 @@ An advanced, research-grade web application for AI-powered non-invasive depressi
 
 - **Video-First Input Pipeline**: Accepts interview video uploads (`.mp4`, `.avi`, `.mov` up to 50MB) for visual and acoustic feature extraction.
 - **Dual Analysis Modes**:
-  - **Multimodal Video Analysis** *(Recommended)*: Combines temporal facial dynamics and HuBERT speech pattern representations.
-  - **Facial-Only Video Analysis**: Processes 30-frame temporal facial CLNF sequence vectors without audio.
+  - **Multimodal Video Analysis** : Combines temporal facial dynamics and HuBERT speech pattern representations.
 - **Binary Status & Probability Outputs**: Predicts binary classification (`Higher Risk` vs `Lower Risk`), individual facial/speech model probabilities, and a weighted combined score ($P_{\text{fusion}} = 0.60 P_{\text{facial}} + 0.40 P_{\text{audio}}$).
 - **Privacy-Preserving History**: Local session history persists metrics **without storing facial/video thumbnails** or media blobs.
 - **Exportable PDF Clinical Summary**: Instant formatted screening report generator.
