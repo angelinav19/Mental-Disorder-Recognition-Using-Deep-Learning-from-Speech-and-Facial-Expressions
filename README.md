@@ -1,4 +1,83 @@
-# Mental-Disorder-Recognition-Using-Deep-Learning-from-Speech-and-Facial-Expressions
-Depression is a major mental health condition that affects how an individual feels, behaves, communicates, and performs daily activities. Traditional screening depends heavily on clinical interviews and self-reported questionnaires such as the Patient Health Questionnaire-8 (PHQ-8), which are subjective and may miss subtle behavioural indicators. Observable facial expressions and acoustic speech patterns provide complementary, non-invasive cues for objective preliminary depression recognition.
-This project presents “Mental Disorder Recognition Using Deep Learning from Speech and Facial Expressions,” evaluated on the Distress Analysis Interview Corpus–Wizard of Oz (DAIC-WOZ) dataset with strict participant-level train, validation, and test splitting to prevent participant data leakage. The facial branch extracts 378-dimensional OpenFace/CLNF vectors (3-D landmarks, 2-D landmarks, head pose, gaze, and Facial Action Units), filters valid frames, normalises using training statistics, and models 30-frame overlapping windows through an input projection layer, two residual 1-D CNN blocks, a two-layer BiLSTM, multi-head self-attention, temporal attention pooling, and an MLP classifier. The speech branch converts interview audio to 16 kHz mono, extracts 768-dimensional pretrained HuBERT embeddings with dynamic padding and Boolean attention masks, and applies a BiLSTM with attention pooling.
-Window-level facial probabilities are averaged per participant and aligned with speech predictions by participant identifier prior to weighted decision-level fusion (0.60 × Facial + 0.40 × Audio) at threshold 0.57. On the held-out test cohort of 46 participants (32 non-depressed, 14 depressed), the framework achieves 80.43 % accuracy, 72.73 % precision, 57.14 % recall, 64.00 % F1-score, 90.63 % specificity, and 73.88 % balanced accuracy (29 TN, 8 TP, 3 FP, 6 FN), versus 75.86 % accuracy and 63.16 % F1-score on validation (n = 29). A FastAPI and Next.js web application, MindPulse AI, demonstrates end-to-end screening with six-tier risk stratification, SHAP attributions, and session reliability scoring.
+# MindPulse AI - Multimodal Depression Screening System
+
+An advanced, research-grade web application for AI-powered non-invasive depression screening. The system synthesizes **Facial Behaviour Analysis** (30-frame CLNF temporal sequences) and **Speech Pattern Analysis** (HuBERT acoustic embeddings) via participant-level **Multimodal Fusion**.
+
+Built as an IEEE research prototype trained against the **DAIC-WOZ (Distress Analysis Interview Corpus)** benchmark dataset.
+
+---
+
+## 🚀 Key Features & Research Alignments
+
+- **Video-First Input Pipeline**: Accepts interview video uploads (`.mp4`, `.avi`, `.mov` up to 50MB) for visual and acoustic feature extraction.
+- **Dual Analysis Modes**:
+  - **Multimodal Video Analysis** *(Recommended)*: Combines temporal facial dynamics and HuBERT speech pattern representations.
+  - **Facial-Only Video Analysis**: Processes 30-frame temporal facial CLNF sequence vectors without audio.
+- **Binary Status & Probability Outputs**: Predicts binary classification (`Higher Risk` vs `Lower Risk`), individual facial/speech model probabilities, and a weighted combined score ($P_{\text{fusion}} = 0.60 P_{\text{facial}} + 0.40 P_{\text{audio}}$).
+- **Privacy-Preserving History**: Local session history persists metrics **without storing facial/video thumbnails** or media blobs.
+- **Exportable PDF Clinical Summary**: Instant formatted screening report generator.
+- **Research Architecture & Benchmark Specs (`/about`)**: Includes full DAIC-WOZ validation and test evaluation metrics (Final Test Accuracy 80.43%, F1 64.00%).
+
+---
+
+## 🛠️ Technology Stack
+
+- **Framework**: Next.js 16 (App Router) & React 19
+- **Language**: TypeScript 5 (Strict Mode)
+- **Styling**: Tailwind CSS 4 & Calming Emerald Design System
+- **Animations & Icons**: Framer Motion & Lucide Icons
+- **Visualization**: Recharts
+
+---
+
+## ⚙️ Local Installation & Deployment
+
+### 1. Prerequisites
+Ensure Node.js (v18.0.0 or higher) is installed on your system.
+
+### 2. Quick Start (Development Mode)
+```bash
+# Navigate to project directory
+cd C:\Users\angel\.gemini\antigravity\scratch\depression-detection-app
+
+# Install dependencies
+npm install
+
+# Start local server
+npm run dev
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+### 3. Production Build & Execution
+```bash
+# Build optimized production bundle
+npm run build
+
+# Start production server
+npm start
+```
+
+---
+
+## 🔌 Backend REST API Integration Guide
+
+To connect the application to your trained Python backend model server (OpenFace + HuBERT + PyTorch model), change `USE_MOCK_API` to `false` in `src/config/api.config.ts`:
+
+```typescript
+export const API_CONFIG = {
+  USE_MOCK_API: false,
+  BASE_URL: 'https://your-backend-api.com/v1',
+  ENDPOINTS: {
+    ANALYZE_MULTIMODAL_VIDEO: '/api/v1/analysis/video',
+    ANALYZE_FACIAL_VIDEO: '/api/v1/analysis/facial-video',
+    GET_ANALYSIS: (id: string) => `/api/v1/analysis/${id}`,
+    GET_REPORT: (id: string) => `/api/v1/analysis/${id}/report`,
+  },
+  ...
+};
+```
+
+---
+
+## 📄 License & Disclaimer
+
+This project is intended for research and educational purposes only. It does not provide a medical diagnosis and should not replace clinical evaluation by a qualified healthcare professional.
