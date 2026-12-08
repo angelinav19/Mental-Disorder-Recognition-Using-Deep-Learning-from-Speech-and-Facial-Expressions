@@ -2,7 +2,7 @@
 
 An advanced, research-grade web application for AI-powered non-invasive depression screening. The system synthesizes **Facial Behaviour Analysis** (30-frame CLNF temporal sequences) and **Speech Pattern Analysis** (HuBERT acoustic embeddings) via participant-level **Multimodal Fusion**.
 
-Built as an IEEE research prototype trained against the **DAIC-WOZ (Distress Analysis Interview Corpus)** benchmark dataset.
+ trained against the **DAIC-WOZ (Distress Analysis Interview Corpus)** benchmark dataset.
 
 ---
 
@@ -22,7 +22,7 @@ Built as an IEEE research prototype trained against the **DAIC-WOZ (Distress Ana
 ## 🛠️ Technology Stack
 
 - **Framework**: Next.js 16 (App Router) & React 19
-- **Language**: TypeScript 5 (Strict Mode)
+- **Language**: TypeScript 5 (Strict Mode),python
 - **Styling**: Tailwind CSS 4 & Calming Emerald Design System
 - **Animations & Icons**: Framer Motion & Lucide Icons
 - **Visualization**: Recharts
